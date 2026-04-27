@@ -4,7 +4,7 @@
 
 > 说明：本压缩包当前主要提供代码与数据。如果包内没有 `outputs/final_run/` 目录，说明尚未附带预生成实验结果；用户可按照本文档中的命令重新生成完整输出结果。
 
----
+***
 
 ## 1. 工程内容
 
@@ -29,7 +29,7 @@ beijing_time_honored_brands/
 
 年份范围为 1405—2025 年，时间步长为 20 年，共 32 个时间切片。
 
----
+***
 
 ## 2. 数据说明
 
@@ -77,7 +77,7 @@ beijing_time_honored_brands/
 
 因此，`edges.csv` 的主要用途是辅助说明和审计品牌属性关系。如果需要改为直接基于 `edges.csv` 构建图结构，需要进一步修改 `data_pipeline.py` 中的图构建逻辑。
 
----
+***
 
 ## 3. 环境要求
 
@@ -137,7 +137,7 @@ pip install torch
 
 > 注意：如果 `requirements.txt` 中没有 `pillow`，请手动补充 `pillow>=10.0`，否则运行 `numpy_backend.py` 中的图像导出相关函数时可能报错。
 
----
+***
 
 ## 4. 快速运行
 
@@ -184,7 +184,7 @@ representative_trajectories.png
 
 如果压缩包中没有 `outputs/final_run/`，请使用上述命令自行生成。
 
----
+***
 
 ## 5. 输出文件说明
 
@@ -215,7 +215,7 @@ model_comparison.png             # 模型比较图
 representative_trajectories.png  # 代表性品牌轨迹图
 ```
 
----
+***
 
 ## 6. 重要实现说明
 
@@ -264,7 +264,7 @@ python main.py --mode train --backend auto
 
 如果当前版本尚未实现 `--backend` 参数，请以代码默认逻辑为准。
 
----
+***
 
 ## 7. 推荐复现流程
 
@@ -293,90 +293,3 @@ python main.py --mode train --output-dir outputs/final_run
 5. `benchmark_brands_2025.txt` 是否存在；
 6. `requirements.txt` 中依赖是否全部安装成功。
 
----
-
-## 8. 常见问题
-
-### Q1：为什么压缩包里没有 `outputs/final_run/`？
-
-这说明当前包只包含代码与数据，没有附带预生成结果。请运行：
-
-```bash
-python main.py --mode train --output-dir outputs/final_run
-```
-
-运行完成后即可生成结果目录。
-
-### Q2：为什么 `edges.csv` 没有被模型直接使用？
-
-当前版本将 `edges.csv` 作为属性三元组展开文件，主要用于数据审计和知识图谱表达。模型实际使用的邻接关系由品牌行业字段动态生成。如果研究目标需要利用更复杂的属性关系，可以在后续版本中改为读取 `edges.csv` 构建多关系图或异构图。
-
-### Q3：为什么原始品牌数是 42，但基准品牌数是 41？
-
-因为当前实验以 `benchmark_brands_2025.txt` 中的品牌名单为基准集合。部分出现在原始数据中的品牌可能未被纳入默认实验集合。具体排除项可通过 `python main.py --mode audit` 查看。
-
-### Q4：没有安装 PyTorch 能不能运行？
-
-理论上可以使用 NumPy 回退后端运行部分流程。但如果 `requirements.txt` 强制安装了 `torch`，则会默认要求 PyTorch 环境。为了避免歧义，建议将基础依赖和 PyTorch 依赖分开管理。
-
-### Q5：运行时报 `No module named PIL` 怎么办？
-
-安装 Pillow：
-
-```bash
-pip install pillow
-```
-
-并建议在 `requirements.txt` 中加入：
-
-```text
-pillow>=10.0
-```
-
----
-
-## 9. 发布前检查清单
-
-正式提交或上传补充材料前，建议检查以下项目：
-
-- [ ] `README.md` 中描述的目录和实际压缩包内容一致；
-- [ ] `requirements.txt` 包含 `pillow>=10.0`；
-- [ ] 如果 README 声称包含 `outputs/final_run/`，则压缩包内确实包含该目录；
-- [ ] 如果不附带结果，应明确说明需要用户自行运行训练命令；
-- [ ] 年份文件夹完整，覆盖 1405—2025 年；
-- [ ] 每个年份文件夹均包含 `{year}nodes.csv` 和 `{year}edges.csv`；
-- [ ] `benchmark_brands_2025.txt` 存在且编码正常；
-- [ ] `python main.py --mode audit` 可以正常运行；
-- [ ] `python main.py --mode train --output-dir outputs/final_run` 可以正常运行；
-- [ ] 压缩包内部路径使用标准 `/` 分隔符，而不是 Windows 反斜杠 `\`；
-- [ ] 不包含本地绝对路径、个人隐私信息、临时缓存文件或无关系统文件。
-
----
-
-## 10. 建议引用说明
-
-如果本工程作为论文补充材料发布，可在论文或补充材料中说明：
-
-```text
-The supplementary package contains the source code, temporal brand data, data dictionary, benchmark brand list, and scripts for data auditing, model training, baseline comparison, and result visualization. The generated outputs can be reproduced by running the training command provided in README.md.
-```
-
-中文说明可写为：
-
-```text
-本补充材料包包含源代码、时序品牌数据、字段说明、基准品牌名单，以及用于数据审计、模型训练、基线比较和结果可视化的脚本。用户可根据 README.md 中的运行命令重新生成实验输出结果。
-```
-
----
-
-## 11. 版本说明
-
-当前版本为代码与数据整理版，重点保证数据结构清晰、实验流程可检查、核心脚本可复现。后续版本可进一步补充：
-
-1. 固定随机种子；
-2. 明确后端选择参数；
-3. 增加 `requirements-torch.txt`；
-4. 增加 `LICENSE`；
-5. 增加示例输出目录；
-6. 增加更详细的模型参数说明；
-7. 增加基于 `edges.csv` 的多关系图建模版本。
